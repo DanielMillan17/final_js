@@ -60,4 +60,16 @@ function clacularPrioridadYCosto (horas, tarifa, nivel) {
     };
 }
 
-function validarFormulario (cod)
+function validarFormulario (codigo, nombreEquipo, tipoCodigo, horas, nivel) {
+    if (codigo === "" || nombreEquipo === "" || tipoCodigo === "") {
+        return "Completa todos los campos obligatorios. "
+    }
+    
+    let existe = solicitudes.find(function (item) {
+        return item.codigo.toLowerCase() === codigo.toLowerCase();
+    });
+
+    if (existe) {
+        return "Ya eciste una Solicitud con el código " + codigo + "."
+    }
+}

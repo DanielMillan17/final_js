@@ -1,11 +1,40 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es-Co">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Sistema de compras</title>
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    
+    <main class="contenedor">
+    <header class="encabezado">
+        <h1>Sistema de seguimiento de mantenimiento</h1>
+        <p>Registro, clasificación de prioridades, cálculo de costo y cosulta de solicitudes</p>
+    </header>
+
+    <section class="panel" aria-labelledby="titulo-registro">
+        <h2 id="titulo-registro">Nueva solicitudes</h2>
+        <form id="form-solicitud" class="grid-form" novalidate>
+            <div class="campo">
+                <Label for="codigo">Código de solicitud</Label>
+                <input type="text" id="codigo" name="codigo" placeholder="Ej: M001" required>                
+            </div>
+            
+            <div class="campo">
+                <Label for="nombre-equipo">Nombre del equipo</Label>
+                <input type="text" id="nombre-equipo" name="codigo" placeholder="Ej: portatíl" required>                
+            </div>
+
+            <div class="campo">
+                <label for="tipo-equipo">tipo-equipo</label>
+            </div>
+
+
+        </form>
+
+    </section>
+
 </body>
 </html>

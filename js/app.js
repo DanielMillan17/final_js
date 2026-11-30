@@ -41,5 +41,23 @@ function obtenerTipoYTarifa(codigoTipo) {
 }
 
 function clacularPrioridadYCosto (horas, tarifa, nivel) {
-    let costoBase =
+    let costoBase = horas * tarifa;
+    let prioridad = "";
+    let costoFinal = costoBase;
+
+    if (nivel === 1 || nivel === 2) {
+        prioridad = "Baja"
+    } else if (nivel === 3) {
+        prioridad = "Media"
+    } else {
+        prioridad = "Alta";
+        costoFinal = costoBase * 1.15;
+    }
+
+    return {
+        prioridad: prioridad,
+        costoFinal: costoFinal
+    };
 }
+
+function validarFormulario (cod)

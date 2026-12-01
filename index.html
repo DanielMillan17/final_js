@@ -9,46 +9,131 @@
 </head>
 <body>
     <main class="contenedor">
-    <header class="encabezado">
-        <h1>Sistema de seguimiento de mantenimiento</h1>
-        <p>Registro, clasificación de prioridades, cálculo de costo y cosulta de solicitudes</p>
-    </header>
+        <header class="encabezado">
+            <h1>Sistema de seguimiento de mantenimiento</h1>
+            <p>Registro, clasificación de prioridades, cálculo de costo y cosulta de solicitudes</p>
+        </header>
 
-    <section class="panel" aria-labelledby="titulo-registro">
-        <h2 id="titulo-registro">Nueva solicitudes</h2>
-        <form id="form-solicitud" class="grid-form" novalidate>
-            <div class="campo">
-                <Label for="codigo">Código de solicitud</Label>
-                <input type="text" id="codigo" name="codigo" placeholder="Ej: M001" required>                
+        <section class="panel" aria-labelledby="titulo-registro">
+            <h2 id="titulo-registro">Nueva solicitudes</h2>
+            <form id="form-solicitud" class="grid-form" novalidate>
+                <div class="campo">
+                    <Label for="codigo">Código de solicitud</Label>
+                    <input type="text" id="codigo" name="codigo" placeholder="Ej: M001" required>                
+                </div>
+
+                <div class="campo">
+                    <Label for="nombre-equipo">Nombre del equipo</Label>
+                    <input type="text" id="nombre-equipo" name="codigo" placeholder="Ej: portatíl" required>                
+                </div>
+
+                <div class="campo">
+                    <label for="tipo-equipo">tipo de equipo</label>
+                    <select id="tipo-equipo" name="codigo" required>
+                        <option value="">Tipo de equipo</option>
+                        <option value="E01">Computador de escritorio: $30.000/h </option>
+                        <option value="E02">Computador portátil: $25.000/h</option>
+                        <option value="E03">Impresora: $40.000/h</option>
+                        <option value="E04">Equipo de red: $40.000/h</option>
+                        <option value="E05">Servidor $60.000/h</option>
+
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="horas-estimadas">Horas estimadas</label>
+                    <input type="number" id="nivel-afectacicion" name="nivelAfectacion" min="1" max="5" step="1" placeholder="1 a 5" required/>
+                </div>
+
+                <div class="campo acciones-form">
+                    <button type="submit" id="btn-registrar" class="btn btn-primario">Registrar solicitud</button>    
+                </div>
+            </form>
+            <div id="mensaje-estado" class="mensaje" role="alert" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-consultas">
+            <h2 id="titulo consultas">Consultar solicitudes</h2>
+            <div class="barra-consultas">
+                <div class="campo">
+                    <label for="filtro-prioridad">Filtrar prioridad</label>
+                    <select id="filtro-prioridad">
+                        <option value="todas">Prioridad: todas</option>
+                        <option value="todas">Prioridad: Baja</option>
+                        <option value="todas">Prioridad: Media</option>
+                        <option value="todas">Prioridad: Alta</option>
+                    </select>
+                </div>  
+
+                <div class="campo">
+                    <label for="buscar-codigo">Buscar por codigo</label>
+                    <div class="grupo-busqueda">
+                        <input type="text" id="buscar-codigo" placeholder="Ej: M003"/>
+                        <button type="button" id="btn-buscar" class="btn btn-secundario">Buscar</button>
+                    </div>
+                </div>
             </div>
-            
-            <div class="campo">
-                <Label for="nombre-equipo">Nombre del equipo</Label>
-                <input type="text" id="nombre-equipo" name="codigo" placeholder="Ej: portatíl" required>                
+
+            <div id="resultado-busqueda" class="resultado-busqueda" aria-live="polite"></div>
+
+            <div class="tabla-wrap">
+                <table class="tabla-solicitudes">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Equipo</th>
+                            <th>Tipo</th>
+                            <th>Hora</th>
+                            <th>Prioridad</th>
+                            <th>Costo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla">
+                        <tr>
+                            <td colspan="6" class="vacio">no hay solicitudes registradas</td>
+                        </tr>
+                    </tbody>     
+                </table>
+            </div>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-equipos">
+            <h2 id="titulo-equipos" class="texto-equipos">Equipos registrados</h2>
+            <p>Sin equipos regustrados.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-resumen">
+            <h2 id="titulo-resumen">Resumen general</h2>
+            <div class="grid-resumen">
+                
+                <div class="indicador">
+                    <span>Solicitud registradas</span>
+                    <strong id="ind-total-solicitudes">0</strong>
+                </div>
+
+                <div class="indicador">
+                    <span>Solicitudes prioridad alta</span>
+                    <strong id="ind-prioridad-alta">0</strong>
+                </div>
+
+                <div class="indicador">
+                    <span>Total horas estimadas</span>
+                    <strong id="ind-total-horas">0</strong>
+                </div>
+
+                <div class="indicador">
+                    <span>Costo total estimado</span>
+                    <strong id="ind-total-">$0</strong>
+                </div>
             </div>
 
-            <div class="campo">
-                <label for="tipo-equipo">tipo de equipo</label>
-                <select id="tipo-equipo" name="codigo" required>
-                    <option value="">Tipo de equipo</option>
-                    <option value="E01">Computador de escritorio: $30.000/h </option>
-                    <option value="E02">Computador portátil: $25.000/h</option>
-                    <option value="E03">Impresora: $40.000/h</option>
-                    <option value="E04">Equipo de red: $40.000/h</option>
-                    <option value="E05">Servidor $60.000/h</option>
+            <div class="pie-resumen">
+                <button type="button" id="btn-limpiar" class=" btn btn-peligro">Limpiar registro</button>
 
-                </select>
             </div>
 
-            <div class="campo">
-                <label for="horas-estimadas">Horas estimadas</label>
-                <input type="number" id="nivel-afectacicion" name="nivelAfectacion" >
-            </div>
-
-
-        </form>
-
-    </section>
-
+        </section>
+    </main>
+    <script src="js/app.js"></script>
 </body>
 </html>

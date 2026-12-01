@@ -70,6 +70,35 @@ function validarFormulario (codigo, nombreEquipo, tipoCodigo, horas, nivel) {
     });
 
     if (existe) {
-        return "Ya eciste una Solicitud con el código " + codigo + "."
+        return "Ya existe una Solicitud con el código " + codigo + "."
     }
+
+    if (!Number.isInteger(horas) || horas <= 0) {
+        return "Las horas estimadas deben ser un numero entero mayor que cero.";
+    }
+
+    if (!Number.isInteger(nivel) || nivel < 1 || nivel > 5) {
+        return "El nivel de afectación debe ser un número entero entre 1 y 5.";
+    }
+
+    return "";
 }
+
+function mostrarSolicitudes() {
+    let seleccion = filtroPrioridad.value;
+    let registrosAmostrar = [];
+
+    if (seleccion  === "Todas") {
+        registrosAmostrar = solicitudes;
+    } else {
+        registrosAmostrar = solicitudes.filter(function (item) {
+            return item.prioridad === seleccion;
+        });
+    }
+
+    let filasHtml = "";
+
+    if (registrosAmostrar.length === 0) {
+        filasHtml = '<tr><td colspan="6" class="vacio"> No hay solicitudespara mostrar.</td></tr>';
+    }
+} 

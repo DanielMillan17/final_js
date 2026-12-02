@@ -36,6 +36,8 @@ Aplicación web desarrollada con HTML, CSS y JavaScript para registrar, clasific
 
 ## Estructura de archivos
 
+
+
 ```
 proyecto-final/
 ├── index.html

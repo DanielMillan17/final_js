@@ -120,7 +120,7 @@ function actualizarPantalla() {
     }
 
 btnRegistrar.addEventListener("click", function () {
-    let codigo = codigoInput.value.trim();
+    let codigo = codigoInput.value.trim().toUpperCase();
     let equipo = equipoInput.value.trim();
     let tipo = tipoSelect.value;
     let horas = Number(horasInput.value);
@@ -133,7 +133,7 @@ btnRegistrar.addEventListener("click", function () {
     }
 
     let repetido = solicitudes.find(function (item) {
-        return item.codigo === codigo;
+        return item.codigo.toUpperCase() === codigo.toUpperCase();
     });
 
     if (repetido) {
@@ -187,7 +187,7 @@ filtroPrioridad.addEventListener("change", function () {
 });
 
 btnBuscar.addEventListener("click", function () {
-    let codigoBuscado = buscarCodigo.value.trim();
+    let codigoBuscado = buscarCodigo.value.trim().toUpperCase();
 
 if (codigoBuscado === "") {
     resultadoBusqueda.innerHTML = '<span class="error">Escriba un código para buscar.</span>';
@@ -195,7 +195,7 @@ if (codigoBuscado === "") {
 }
 
 let encontrada = solicitudes.find(function (item) {
-    return item.codigo === codigoBuscado;
+    return item.codigo.toUpperCase() === codigoBuscado;
 });
 
 if (!encontrada) {

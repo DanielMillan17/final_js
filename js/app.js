@@ -100,5 +100,128 @@ function mostrarSolicitudes() {
 
     if (registrosAmostrar.length === 0) {
         filasHtml = '<tr><td colspan="6" class="vacio"> No hay solicitudespara mostrar.</td></tr>';
+    } else {
+        for (let i = 0; i < registrosAmostrar.length; i++) {
+            let s =registrosAmostrar[i];
+            filasHtml +=
+            "<tr>" + 
+            "<td>" + s.codigo + "</td>" +
+            "<td>" + s.nombreEquipo + "</td>" +
+            "<td>" + s.tipoEquipo + "</td>" +
+            "<td>" + s.horas + "</td>" +
+            '<td><span class="badge badge-' + s.prioridad.toLowerCase() + '">' + s.prioridad + "</span></td>" +
+        "<td>$" + s.costoFinal.toLocaleString("es-CO") + "</td>" +
+        "</tr>";
     }
-} 
+  }
+
+  cuerpoTabla.innerHTML = filasHtml;
+
+  if (solicitudes.length === 0) {
+    listaEquipos.textContent = "Sin equipos registrados aún.";
+  } else {
+    let nombres = solicitudes.map(function (item) {
+      return item.nombreEquipo;
+    });
+    listaEquipos.textContent = nombres.join(", ");
+  }
+
+  let totalSolicitudes = solicitudes.length;
+  let totalAlta = 0;
+  let totalHoras = 0;
+  let costoTotal = 0;
+
+  for (let i = 0; i < solicitudes.length; i++) {
+    let actual = solicitudes[i];
+    if (actual.prioridad === "Alta") {
+      totalAlta += 1;
+    }
+    totalHoras += actual.horas;
+    costoTotal += actual.costoFinal;
+  }
+
+  indSolicitudes.textContent = totalSolicitudes;
+  indAlta.textContent = totalAlta;
+  indHoras.textContent = totalHoras;
+  indCosto.textContent = "$" + costoTotal.toLocaleString("es-CO");
+}
+
+formSolicitud.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  let codigo = codigoInput.value.trim();
+  let nombreEquipo = equipoInput.value.trim();
+  let tipoCodigo = tipoSelect.value;
+  let horas = Number(horasInput.value);
+  let nivel = Number(nivelInput.value);
+
+  let error = validarFormulario(codigo, nombreEquipo, tipoCodigo, horas, nivel);
+  if (error !== "") {
+    mensajeEstado.textContent = error;
+    mensajeEstado.className = "mensaje error";
+    return;
+  }
+
+  let infoTipo = obtenerTipoYTarifa(tipoCodigo);
+  let calculo = calcularPrioridadYCosto(horas, infoTipo.tarifa, nivel);
+
+  let nuevaSolicitud = {
+    codigo: codigo,
+    nombreEquipo: nombreEquipo,
+    tipoCodigo: tipoCodigo,
+    tipoEquipo: infoTipo.tipo,
+    horas: horas,
+    nivel: nivel,
+    prioridad: calculo.prioridad,
+    costoFinal: calculo.costoFinal
+  };
+
+  solicitudes.push(nuevaSolicitud);
+  formSolicitud.reset();
+  mensajeEstado.textContent = "Solicitud " + codigo + " registrada correctamente.";
+  mensajeEstado.className = "mensaje exito";
+  mostrarSolicitudes();
+});
+
+filtroPrioridad.addEventListener("change", function () {
+  mostrarSolicitudes();
+});
+
+btnBuscar.addEventListener("click", function () {
+  let codigoBuscado = buscarCodigoInput.value.trim();
+  resultadoBusqueda.innerHTML = "";
+
+  if (codigoBuscado === "") {
+    resultadoBusqueda.innerHTML = '<div class="tarjeta-detalle mensaje error">Ingresa un código para buscar.</div>';
+    return;
+  }
+
+  let encontrada = solicitudes.find(function (item) {
+    return item.codigo.toLowerCase() === codigoBuscado.toLowerCase();
+  });
+
+  if (!encontrada) {
+    resultadoBusqueda.innerHTML = '<div class="tarjeta-detalle mensaje error">No se encontró ninguna solicitud con el código "' + codigoBuscado + '".</div>';
+    return;
+  }
+
+  resultadoBusqueda.innerHTML =
+    '<div class="tarjeta-detalle">' +
+    "<strong>Código:</strong> " + encontrada.codigo + " | " +
+    "<strong>Equipo:</strong> " + encontrada.nombreEquipo + " (" + encontrada.tipoEquipo + ") | " +
+    "<strong>Horas:</strong> " + encontrada.horas + " | " +
+    "<strong>Prioridad:</strong> " + encontrada.prioridad + " | " +
+    "<strong>Costo final:</strong> $" + encontrada.costoFinal.toLocaleString("es-CO") +
+    "</div>";
+});
+
+btnLimpiar.addEventListener("click", function () {
+  solicitudes = [];
+  resultadoBusqueda.innerHTML = "";
+  filtroPrioridad.value = "Todas";
+  mensajeEstado.textContent = "Todos los registros fueron eliminados.";
+  mensajeEstado.className = "mensaje exito";
+  mostrarSolicitudes();
+});
+
+mostrarSolicitudes(); 

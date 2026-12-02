@@ -22,7 +22,6 @@ const totalHoras = document.getElementById("totalHoras");
 const costoTotal = document.getElementById("costoTotal");
 const btnLimpiar = document.getElementById("btnLimpiar");
 
-// Función 1: obtener tipo y tarifa por hora
 function obtenerTarifa(tipo) {
     switch (tipo) {
         case "E01":
@@ -40,7 +39,6 @@ function obtenerTarifa(tipo) {
     }
 }
 
-// Función 2: calcular prioridad y costo final
 function calcularCosto(horas, tarifa, nivel) {
     let costoBase = horas * tarifa;
     let prioridad = "";
